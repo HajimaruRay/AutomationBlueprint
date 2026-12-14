@@ -37,12 +37,22 @@ http://localhost:3000
 
 ### Database
 
-Database settings are defined in `config/database.ts`:
+Database settings are defined in `config/database.ts`. UAT uses:
 
 - Host: `localhost`
 - Port: `3306`
 - Database: `hotelwebapp`
 - User: `root`
+
+SIT uses the Aiven settings in that file. Set `AIVEN_DB_PASSWORD` and
+`AIVEN_CA_CERT_PATH` in the environment before running a SIT database query.
+`AIVEN_CA_CERT_PATH` must point to the CA certificate file. A `config/.env` file
+is not loaded automatically; with Node.js 20.6 or newer, you can load it when
+starting Playwright:
+
+```bash
+ENV=sit node --env-file=config/.env node_modules/@playwright/test/cli.js test
+```
 
 Update the credentials and host when your local or remote database differs.
 
